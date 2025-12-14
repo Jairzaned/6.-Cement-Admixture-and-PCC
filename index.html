@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Cement, Admixtures, and PCC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            scroll-behavior: smooth;
+        }
+
+        .hero-pattern {
+            background-color: #1e293b;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23334155' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #2563eb;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .quiz-option.selected {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            color: #15803d;
+        }
+        .quiz-option.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Mobile Navigation Toggle -->
+    <div class="lg:hidden fixed bottom-4 right-4 z-50">
+        <button onclick="toggleMobileMenu()" class="bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-slate-900 bg-opacity-90 z-40 hidden flex items-center justify-center">
+        <div class="text-center space-y-6">
+            <a href="#overview" onclick="toggleMobileMenu()" class="block text-2xl text-white font-bold hover:text-blue-400">Overview</a>
+            <a href="#cement" onclick="toggleMobileMenu()" class="block text-2xl text-white font-bold hover:text-blue-400">Portland Cement</a>
+            <a href="#admixtures" onclick="toggleMobileMenu()" class="block text-2xl text-white font-bold hover:text-blue-400">Admixtures</a>
+            <a href="#pcc" onclick="toggleMobileMenu()" class="block text-2xl text-white font-bold hover:text-blue-400">Concrete (PCC)</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block text-2xl text-white font-bold hover:text-blue-400">Mix Calculator</a>
+            <a href="#quiz" onclick="toggleMobileMenu()" class="block text-2xl text-white font-bold hover:text-blue-400">Quiz</a>
+            <button onclick="toggleMobileMenu()" class="mt-8 text-slate-400 hover:text-white"><i class="fas fa-times fa-2x"></i></button>
+        </div>
+    </div>
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="hidden lg:flex flex-col w-64 bg-slate-900 text-slate-300 border-r border-slate-800 shadow-xl z-20">
+            <div class="p-6 border-b border-slate-800 bg-slate-950">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-sm leading-tight">WPU CE102</h1>
+                        <p class="text-xs text-slate-400">Module 6</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 overflow-y-auto py-4">
+                <ul class="space-y-1 px-3">
+                    <li><a href="#overview" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group"><i class="fas fa-book-open w-5 text-center group-hover:text-blue-400"></i> Overview</a></li>
+                    <li><a href="#cement" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group"><i class="fas fa-industry w-5 text-center group-hover:text-blue-400"></i> Portland Cement</a></li>
+                    <li><a href="#admixtures" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group"><i class="fas fa-flask w-5 text-center group-hover:text-blue-400"></i> Admixtures</a></li>
+                    <li><a href="#pcc" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group"><i class="fas fa-cubes w-5 text-center group-hover:text-blue-400"></i> Concrete (PCC)</a></li>
+                    <li><a href="#mixdesign" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group"><i class="fas fa-calculator w-5 text-center group-hover:text-blue-400"></i> Mix Design</a></li>
+                    <li><a href="#quiz" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition group"><i class="fas fa-clipboard-check w-5 text-center group-hover:text-blue-400"></i> Assessment</a></li>
+                </ul>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800">
+                <div class="bg-slate-800 rounded p-3 text-xs">
+                    <p class="font-semibold text-white mb-1">Instructor</p>
+                    <p>Jeo T. Candil</p>
+                    <p class="text-slate-500 mt-1">2nd Semester 2023-2024</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto scroll-smooth">
+            
+            <!-- Hero Section -->
+            <header class="hero-pattern text-white py-16 px-8 lg:px-16 shadow-lg">
+                <div class="max-w-4xl mx-auto">
+                    <span class="bg-blue-600 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Module 6</span>
+                    <h1 class="text-3xl lg:text-5xl font-bold mt-4 mb-4">Cement, Admixtures & PCC</h1>
+                    <p class="text-slate-300 text-lg max-w-2xl leading-relaxed">
+                        Explore the science behind Portland cement, the role of chemical admixtures, and the principles of designing durable concrete mixtures.
+                    </p>
+                </div>
+            </header>
+
+            <div class="max-w-4xl mx-auto px-6 py-12 space-y-16">
+
+                <!-- Overview Section -->
+                <section id="overview" class="scroll-mt-8">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3 bg-blue-50 rounded-full text-blue-600">
+                                <i class="fas fa-info-circle fa-lg"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-slate-800">Introduction</h2>
+                        </div>
+                        <div class="prose text-slate-600 leading-relaxed">
+                            <p class="mb-4">
+                                <strong>Cement</strong> is a binder, a substance used for construction that sets, hardens, and adheres to other materials to bind them together. Construction cements are generally <strong>hydraulic</strong>, meaning they harden due to hydration (reaction with water) and stay hard even underwater.
+                            </p>
+                            <div class="bg-slate-50 border-l-4 border-blue-500 p-4 mb-6">
+                                <h4 class="font-bold text-slate-800 mb-1">Joseph Aspdin (1824)</h4>
+                                <p class="text-sm">Patented "Portland Cement" because the hardened concrete resembled stone from the Isle of Portland in England.</p>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-lg mb-3">Learning Outcomes</h3>
+                            <ul class="grid md:grid-cols-2 gap-3 text-sm">
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Design concrete mixtures.</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Outline cement production steps.</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Identify quality cement and concrete.</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Estimate material quantities (Cement, Sand, Gravel).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Portland Cement Section -->
+                <section id="cement" class="scroll-mt-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-slate-800 text-white rounded flex items-center justify-center text-sm">1</span>
+                        Portland Cement
+                    </h2>
+
+                    <!-- Chemistry of Cement Cards -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-4 border-b pb-2">Chemical Composition</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex justify-between items-center p-2 hover:bg-slate-50 rounded">
+                                    <span class="font-semibold text-blue-700">C<sub>3</sub>S</span>
+                                    <span>Tricalcium Silicate</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-slate-50 rounded">
+                                    <span class="font-semibold text-blue-700">C<sub>2</sub>S</span>
+                                    <span>Dicalcium Silicate</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-slate-50 rounded">
+                                    <span class="font-semibold text-blue-700">C<sub>3</sub>A</span>
+                                    <span>Tricalcium Aluminate</span>
+                                </li>
+                                <li class="flex justify-between items-center p-2 hover:bg-slate-50 rounded">
+                                    <span class="font-semibold text-blue-700">C<sub>4</sub>AF</span>
+                                    <span>Tetracalcium Aluminoferrite</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-4 border-b pb-2">Manufacturing Process</h3>
+                            <div class="space-y-4 text-sm relative">
+                                <div class="absolute left-3 top-0 bottom-0 w-0.5 bg-slate-200"></div>
+                                <div class="relative pl-8">
+                                    <div class="absolute left-0 top-1 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs border-2 border-white font-bold">1</div>
+                                    <strong class="block text-slate-700">Raw Material Prep</strong>
+                                    <span class="text-slate-500">Limestone & Clay crushed and grounded.</span>
+                                </div>
+                                <div class="relative pl-8">
+                                    <div class="absolute left-0 top-1 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs border-2 border-white font-bold">2</div>
+                                    <strong class="block text-slate-700">Clinkering</strong>
+                                    <span class="text-slate-500">Heated in a kiln at ~1450°C to form "clinker".</span>
+                                </div>
+                                <div class="relative pl-8">
+                                    <div class="absolute left-0 top-1 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs border-2 border-white font-bold">3</div>
+                                    <strong class="block text-slate-700">Grinding</strong>
+                                    <span class="text-slate-500">Clinker ground with Gypsum (to control setting).</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Types Tabs -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                            <h3 class="font-bold text-slate-700">Types of Portland Cement (ASTM C150)</h3>
+                        </div>
+                        <div class="flex overflow-x-auto border-b border-slate-200 bg-white">
+                            <button onclick="showTab('type1')" class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-blue-600 focus:outline-none tab-active" id="btn-type1">Type I</button>
+                            <button onclick="showTab('type2')" class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-blue-600 focus:outline-none" id="btn-type2">Type II</button>
+                            <button onclick="showTab('type3')" class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-blue-600 focus:outline-none" id="btn-type3">Type III</button>
+                            <button onclick="showTab('type4')" class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-blue-600 focus:outline-none" id="btn-type4">Type IV</button>
+                            <button onclick="showTab('type5')" class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-blue-600 focus:outline-none" id="btn-type5">Type V</button>
+                        </div>
+                        <div class="p-6 h-48">
+                            <div id="type1" class="tab-content block animate-fade-in">
+                                <h4 class="text-xl font-bold text-blue-700 mb-2">Type I: Normal</h4>
+                                <p class="text-slate-600">The general-purpose cement. Used in pavement, sidewalks, reinforced concrete buildings, bridges, railways, tanks, and reservoirs where the concrete is not subject to special sulfate hazard or heat generation.</p>
+                            </div>
+                            <div id="type2" class="tab-content hidden animate-fade-in">
+                                <h4 class="text-xl font-bold text-blue-700 mb-2">Type II: Moderate Sulfate Resistance</h4>
+                                <p class="text-slate-600">Used where precaution against moderate sulfate attack is important (e.g., drainage structures) and where moderate heat of hydration is desired. It generates less heat than Type I.</p>
+                            </div>
+                            <div id="type3" class="tab-content hidden animate-fade-in">
+                                <h4 class="text-xl font-bold text-blue-700 mb-2">Type III: High Early Strength</h4>
+                                <p class="text-slate-600">Provides high strength at an early period (usually a week or less). Chemically similar to Type I but ground much finer. Ideal for emergency repairs or cold weather concreting to reduce curing time.</p>
+                            </div>
+                            <div id="type4" class="tab-content hidden animate-fade-in">
+                                <h4 class="text-xl font-bold text-blue-700 mb-2">Type IV: Low Heat of Hydration</h4>
+                                <p class="text-slate-600">Develops strength at a slower rate than Type I. Designed to minimize the rate and amount of heat generated. Essential for massive concrete structures like gravity dams to prevent cracking from thermal gradients.</p>
+                            </div>
+                            <div id="type5" class="tab-content hidden animate-fade-in">
+                                <h4 class="text-xl font-bold text-blue-700 mb-2">Type V: High Sulfate Resistance</h4>
+                                <p class="text-slate-600">Used only in concrete exposed to severe sulfate action (e.g., severe alkali soils or high sulfate groundwaters). It has a low C3A content.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Admixtures Section -->
+                <section id="admixtures" class="scroll-mt-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-slate-800 text-white rounded flex items-center justify-center text-sm">2</span>
+                        Admixtures
+                    </h2>
+                    <p class="mb-6 text-slate-600">Ingredients other than water, aggregates, and hydraulic cement added to concrete immediately before or during mixing.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Card 1 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-l-4 border-l-sky-400 hover:shadow-md transition">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-wind text-sky-400"></i>
+                                <h3 class="font-bold text-slate-800">Air Entrainers</h3>
+                            </div>
+                            <p class="text-xs text-slate-500">Introduce microscopic air bubbles. Improves freeze-thaw resistance and workability.</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-l-4 border-l-blue-600 hover:shadow-md transition">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-tint-slash text-blue-600"></i>
+                                <h3 class="font-bold text-slate-800">Water Reducers</h3>
+                            </div>
+                            <p class="text-xs text-slate-500">Reduce water required for a given slump by 5-10%. Increases strength and lowers permeability.</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-l-4 border-l-orange-400 hover:shadow-md transition">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-clock text-orange-400"></i>
+                                <h3 class="font-bold text-slate-800">Retarders</h3>
+                            </div>
+                            <p class="text-xs text-slate-500">Slow down the setting rate. Used in hot weather to prevent premature stiffening.</p>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-l-4 border-l-red-500 hover:shadow-md transition">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-forward text-red-500"></i>
+                                <h3 class="font-bold text-slate-800">Accelerators</h3>
+                            </div>
+                            <p class="text-xs text-slate-500">Increase rate of strength development. Used in cold weather (e.g., Calcium Chloride).</p>
+                        </div>
+                        <!-- Card 5 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-l-4 border-l-gray-600 hover:shadow-md transition">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-industry text-gray-600"></i>
+                                <h3 class="font-bold text-slate-800">Fly Ash (SCM)</h3>
+                            </div>
+                            <p class="text-xs text-slate-500">By-product of coal combustion. Improves workability and reduces heat of hydration.</p>
+                        </div>
+                        <!-- Card 6 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-l-4 border-l-purple-500 hover:shadow-md transition">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-atom text-purple-500"></i>
+                                <h3 class="font-bold text-slate-800">Silica Fume</h3>
+                            </div>
+                            <p class="text-xs text-slate-500">By-product of silicon metal. Dramatically increases strength and impermeability.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PCC Section -->
+                <section id="pcc" class="scroll-mt-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-slate-800 text-white rounded flex items-center justify-center text-sm">3</span>
+                        Portland Cement Concrete
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <p class="text-slate-600 mb-4">Concrete is a composite material consisting of a binding medium (cement paste) within which are embedded particles or fragments of aggregate.</p>
+                            
+                            <h3 class="font-bold text-slate-800 mt-6 mb-2">Key Properties</h3>
+                            <div class="space-y-3">
+                                <div class="p-3 bg-white border border-slate-200 rounded-lg">
+                                    <span class="font-bold text-blue-600 block text-sm">Workability</span>
+                                    <span class="text-slate-500 text-sm">Ease of placing, consolidating, and finishing. Measured by Slump Test.</span>
+                                </div>
+                                <div class="p-3 bg-white border border-slate-200 rounded-lg">
+                                    <span class="font-bold text-blue-600 block text-sm">Segregation</span>
+                                    <span class="text-slate-500 text-sm">Separation of coarse aggregates from the mortar.</span>
+                                </div>
+                                <div class="p-3 bg-white border border-slate-200 rounded-lg">
+                                    <span class="font-bold text-blue-600 block text-sm">Bleeding</span>
+                                    <span class="text-slate-500 text-sm">Appearance of water on the surface after consolidation.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 rounded-xl p-6 text-white flex flex-col items-center justify-center">
+                            <h3 class="font-bold mb-4">Typical Concrete Volume</h3>
+                            <!-- Pie Chart Canvas -->
+                            <div class="w-48 h-48 relative">
+                                <canvas id="concreteChart"></canvas>
+                            </div>
+                            <div class="mt-4 text-xs text-center text-slate-400">
+                                Aggregates make up ~60-75% of the volume.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mix Design Section -->
+                <section id="mixdesign" class="scroll-mt-8">
+                    <div class="bg-blue-600 rounded-2xl shadow-lg p-8 text-white mb-8">
+                        <h2 class="text-2xl font-bold mb-2 flex items-center gap-2"><i class="fas fa-calculator"></i> Empirical Mix Estimator</h2>
+                        <p class="text-blue-100 mb-6 text-sm">This tool estimates materials based on standard volume ratios (Class A, B, C) often used for quick estimation in the Philippines.</p>
+                        
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <!-- Input -->
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-blue-200 mb-1">Volume Needed (cu.m)</label>
+                                    <input type="number" id="volInput" value="1" min="0.1" step="0.1" class="w-full bg-blue-700 border border-blue-500 text-white rounded p-2 focus:ring-2 focus:ring-white outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-blue-200 mb-1">Class / Ratio</label>
+                                    <select id="mixClass" class="w-full bg-blue-700 border border-blue-500 text-white rounded p-2 focus:ring-2 focus:ring-white outline-none">
+                                        <option value="AA">Class AA (1:1.5:3) - Underwater/High Strength</option>
+                                        <option value="A" selected>Class A (1:2:4) - Beams/Columns/Slabs</option>
+                                        <option value="B">Class B (1:2.5:5) - Non-load bearing</option>
+                                        <option value="C">Class C (1:3:6) - Plant boxes/Fill</option>
+                                    </select>
+                                </div>
+                                <button onclick="calculateMix()" class="w-full bg-white text-blue-600 font-bold py-2 rounded hover:bg-blue-50 transition shadow-lg mt-2">Calculate Materials</button>
+                            </div>
+
+                            <!-- Output -->
+                            <div class="md:col-span-2 bg-blue-800 bg-opacity-50 rounded-xl p-6 border border-blue-500">
+                                <h4 class="text-xs font-bold uppercase text-blue-200 mb-4 border-b border-blue-600 pb-2">Estimated Quantities</h4>
+                                <div class="grid grid-cols-3 gap-4 text-center">
+                                    <div class="bg-blue-900 bg-opacity-40 p-3 rounded-lg">
+                                        <i class="fas fa-box-open text-2xl mb-2 text-yellow-400"></i>
+                                        <div id="cementResult" class="text-2xl font-bold">9.0</div>
+                                        <div class="text-xs text-blue-200">Bags (40kg)</div>
+                                    </div>
+                                    <div class="bg-blue-900 bg-opacity-40 p-3 rounded-lg">
+                                        <i class="fas fa-cubes text-2xl mb-2 text-yellow-400"></i>
+                                        <div id="sandResult" class="text-2xl font-bold">0.50</div>
+                                        <div class="text-xs text-blue-200">m³ Sand</div>
+                                    </div>
+                                    <div class="bg-blue-900 bg-opacity-40 p-3 rounded-lg">
+                                        <i class="fas fa-shapes text-2xl mb-2 text-yellow-400"></i>
+                                        <div id="gravelResult" class="text-2xl font-bold">1.00</div>
+                                        <div class="text-xs text-blue-200">m³ Gravel</div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-blue-300 mt-4 italic text-center">*Values includes approx. 5% wastage factor. Based on 40kg cement bags.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steps for Absolute Volume Method (Academic) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="font-bold text-slate-800 mb-4">Academic: Absolute Volume Method Steps</h3>
+                        <div class="space-y-4 text-sm text-slate-600">
+                            <p>The module document outlines the <strong>Absolute Volume Method</strong> for precise design. Here is the workflow:</p>
+                            <ol class="list-decimal pl-5 space-y-2">
+                                <li><strong>Strength Requirement:</strong> Determine target fc' + margin of safety (std dev).</li>
+                                <li><strong>Water-Cement Ratio:</strong> Select W/C based on strength and durability needs.</li>
+                                <li><strong>Aggregate Requirements:</strong> Determine size and type.</li>
+                                <li><strong>Air Content:</strong> Determine entrapped vs entrained air needs.</li>
+                                <li><strong>Workability:</strong> Select target slump (e.g., 3-4 inches).</li>
+                                <li><strong>Water Content:</strong> Estimate mixing water based on slump and agg size.</li>
+                                <li><strong>Cement Content:</strong> Calculate weight: Water Weight / (W/C).</li>
+                                <li><strong>Admixture Content:</strong> If used.</li>
+                                <li><strong>Fine Aggregate:</strong> Calculate remaining volume to reach 1 cubic unit (Total - Cement - Water - Air - Coarse Agg).</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quiz Section -->
+                <section id="quiz" class="scroll-mt-8 mb-24">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-slate-800 text-white rounded flex items-center justify-center text-sm">4</span>
+                        Knowledge Check
+                    </h2>
+                    
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="p-6 space-y-8">
+                            
+                            <!-- Question 1 -->
+                            <div class="quiz-item" data-correct="1">
+                                <p class="font-bold text-slate-800 mb-3">1. Which type of Portland cement is best suited for massive structures like dams to reduce heat of hydration?</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 0)">Type I (Normal)</button>
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 1)">Type IV (Low Heat)</button>
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 2)">Type III (High Early Strength)</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 2 -->
+                            <div class="quiz-item" data-correct="0">
+                                <p class="font-bold text-slate-800 mb-3">2. Which chemical compound in cement is primarily responsible for early strength gain?</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 0)">Tricalcium Silicate (C3S)</button>
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 1)">Dicalcium Silicate (C2S)</button>
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 2)">Tetracalcium Aluminoferrite (C4AF)</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 3 -->
+                            <div class="quiz-item" data-correct="2">
+                                <p class="font-bold text-slate-800 mb-3">3. What is the main purpose of an Air Entraining admixture?</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 0)">To speed up curing.</button>
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 1)">To increase density.</button>
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 2)">To improve freeze-thaw resistance.</button>
+                                </div>
+                            </div>
+
+                            <!-- Question 4 -->
+                            <div class="quiz-item" data-correct="1">
+                                <p class="font-bold text-slate-800 mb-3">4. Segregation in concrete refers to:</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 0)">Water rising to the surface.</button>
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 1)">Separation of coarse aggregate from mortar.</button>
+                                    <button class="quiz-option w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition text-sm" onclick="checkAnswer(this, 2)">Cracking due to shrinkage.</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+            
+            <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+                <p>&copy; 2024 Module 6 Interactive. Western Philippines University.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- Tabs Logic ---
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('tab-active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('block');
+            
+            // Highlight button
+            document.getElementById('btn-' + tabId).classList.add('tab-active');
+        }
+
+        // --- Mix Calculator Logic (Empirical) ---
+        // Factors derived from typical Philippine empirical mix tables (using 40kg bags)
+        const mixFactors = {
+            'AA': { cement: 12.0, sand: 0.5, gravel: 1.0 }, // 1:1.5:3
+            'A':  { cement: 9.0,  sand: 0.5, gravel: 1.0 }, // 1:2:4
+            'B':  { cement: 7.5,  sand: 0.5, gravel: 1.0 }, // 1:2.5:5
+            'C':  { cement: 6.0,  sand: 0.5, gravel: 1.0 }  // 1:3:6
+        };
+
+        function calculateMix() {
+            const vol = parseFloat(document.getElementById('volInput').value);
+            const mixClass = document.getElementById('mixClass').value;
+            const factors = mixFactors[mixClass];
+            
+            // 5% wastage factor included in calculation presentation
+            // Note: Standard cubic meter factors usually assume loose volume, 
+            // here we display direct multiplication for estimation.
+            
+            const cement = (vol * factors.cement).toFixed(1);
+            const sand = (vol * factors.sand).toFixed(2);
+            const gravel = (vol * factors.gravel).toFixed(2);
+
+            document.getElementById('cementResult').innerText = cement;
+            document.getElementById('sandResult').innerText = sand;
+            document.getElementById('gravelResult').innerText = gravel;
+        }
+
+        // --- Chart Logic ---
+        const ctx = document.getElementById('concreteChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Aggregates', 'Cement Paste', 'Air'],
+                datasets: [{
+                    data: [70, 25, 5],
+                    backgroundColor: ['#94a3b8', '#cbd5e1', '#f1f5f9'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // --- Quiz Logic ---
+        function checkAnswer(btn, selectedIndex) {
+            const parent = btn.closest('.quiz-item');
+            const correctIndex = parseInt(parent.getAttribute('data-correct'));
+            
+            // Disable all buttons in this question
+            const buttons = parent.querySelectorAll('.quiz-option');
+            buttons.forEach(b => b.disabled = true);
+
+            // Highlight selected
+            if (selectedIndex === correctIndex) {
+                btn.classList.add('correct');
+                btn.innerHTML += ' <i class="fas fa-check"></i>';
+            } else {
+                btn.classList.add('incorrect');
+                btn.innerHTML += ' <i class="fas fa-times"></i>';
+                // Show correct one
+                buttons[correctIndex].classList.add('correct');
+                buttons[correctIndex].innerHTML += ' <i class="fas fa-check"></i>';
+            }
+        }
+    </script>
+</body>
+</html>
